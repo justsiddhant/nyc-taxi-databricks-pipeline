@@ -1,0 +1,29 @@
+{
+  "name": "nyc-taxi-medallion-pipeline",
+  "tasks": [
+    {
+      "task_key": "bronze_ingestion",
+      "notebook_path": "/Shared/nyc-taxi-databricks-pipeline/01_bronze_ingestion",
+      "depends_on": []
+    },
+    {
+      "task_key": "silver_transformations",
+      "notebook_path": "/Shared/nyc-taxi-databricks-pipeline/02_silver_cleaning_transformations",
+      "depends_on": [
+        {
+          "task_key": "bronze_ingestion"
+        }
+      ]
+    },
+    {
+      "task_key": "gold_aggregations",
+      "notebook_path": "/Shared/nyc-taxi-databricks-pipeline/03_gold_aggregations",
+      "depends_on": [
+        {
+          "task_key": "silver_transformations"
+        }
+      ]
+    }
+  ],
+  "schedule_note": "Configure a schedule in the Databricks UI or Jobs API after importing notebooks. Replace paths with actual workspace notebook paths. This is a template, not a deployable exported job definition."
+}
